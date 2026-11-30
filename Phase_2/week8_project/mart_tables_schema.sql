@@ -1,6 +1,6 @@
 -- Creation of Mart Tables
 
--- Daily Sales Performance Trend
+-- Daily Sales Performance Summary
 CREATE TABLE mart_daily_sales
 WITH (
     format = 'PARQUET'
@@ -17,7 +17,7 @@ JOIN        dim_order_date d
             ON f.order_date_id = d.date_id
 GROUP BY    d.order_date, f.order_year_month;
 
--- Monthly Sales Performance Trend
+-- Monthly Sales Performance Summary
 CREATE TABLE mart_monthly_sales
 WITH (
     format = 'PARQUET'
@@ -30,7 +30,7 @@ SELECT      f.order_year_month,
 FROM        fact_sales f
 GROUP BY    f.order_year_month;
 
--- Quarterly Sales Performance Trend
+-- Quarterly Sales Performance Summary
 CREATE TABLE mart_quarterly_sales
 WITH (
     format = 'PARQUET'
@@ -46,13 +46,14 @@ JOIN        dim_order_date d
             ON f.order_date_id = d.date_id
 GROUP BY    d.year, d.quarter;
 
--- Product Performance
+-- Product Performance Summary
 CREATE TABLE mart_product_performance
 WITH (
     format = 'PARQUET'
 )
 AS
-SELECT      p.product_id,
+SELECT      f.order_year_month,
+            p.product_id,
             p.product_name,
             p.category,
             p.sub_category,
@@ -62,9 +63,10 @@ SELECT      p.product_id,
 FROM        fact_sales f
 JOIN        dim_product p
             ON f.product_id = p.product_id
-GROUP BY    p.product_id, p.product_name, p.category, p.sub_category;
+GROUP BY    f.order_year_month, p.product_id, p.product_name, p.category, p.sub_category;
 
--- Regional Performance
+
+-- Regional Performance Summary
 CREATE TABLE mart_regional_sales
 WITH (
     format = 'PARQUET'
