@@ -37,8 +37,7 @@ Libraries & Tools:
 This project consists of three Python scripts and two SQL scripts that work together to perform the ETL process.
 
 1. Initial Load Script (main_run.py)
-
-Performs the first-time data load by:
+- Performs the first-time data load by:
 
   - Extracting cryptocurrency data from the API
   - Transforming and cleaning the raw data
@@ -46,8 +45,7 @@ Performs the first-time data load by:
   - Loading data into raw, dimension, and fact tables
 
 2. Daily Incremental Load Script (daily_run.py)
-
-Performs scheduled daily data updates by:
+- Performs scheduled daily data updates by:
 
   - Extracting the latest cryptocurrency data from the API
   - Transforming and validating the data
@@ -55,15 +53,14 @@ Performs scheduled daily data updates by:
   - Loading new records into the warehouse tables
 
 3. Logger Configuration (logger_setup.py)
-Provides centralized logging functionality for ETL execution, including:
+- Provides centralized logging functionality for ETL execution, including:
 
   - Process tracking
   - Error logging
   - Execution monitoring
 
 4. Database Schema Creation (creation_schema.sql)
-
-Creates the database objects required for the warehouse, including:
+- Creates the database objects required for the warehouse, including:
 
   - Raw tables
   - Dimension tables
@@ -71,8 +68,7 @@ Creates the database objects required for the warehouse, including:
   - Indexes
 
 5. Data Warehouse Loading (dim_fact_insert.sql)
-
-Transforms raw data into analytical structures by:
+- Transforms raw data into analytical structures by:
 
   - Populating dimension tables
   - Populating fact tables
