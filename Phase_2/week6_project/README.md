@@ -1,15 +1,27 @@
-# PROJECT · Week 6 Project: End-to-End ETL Pipeline
+# Cryptocurrency ETL Pipeline
+- Data Engineering Bootcamp – Phase 2, Week 6 Project
 
 # Goal
-Build an end-to-end ETL pipeline script to fetch API records, transform the data, and load it into a PostgreSQL database.
+Develop an automated ETL pipeline that collects cryptocurrency market data from an API, applies data transformation and validation rules, and stores the results in a PostgreSQL database. The pipeline is designed to support reliable data ingestion, maintain data quality, and provide a foundation for analytics and reporting.
 
-# Features
-1. Fetch API records from CoinGecko.com
-2. Transform the data by:
-  - Renaming columns
-  - Convert data types
-  - Handling invalid strings
-3. Load the data into the PostgreSQL database
+# Key Features
+- API data extraction
+- Data cleaning and transformation
+- Duplicate handling and validation
+- PostgreSQL database loading
+- ETL logging and monitoring
+- Automated daily execution
+
+# Technologies Used
+**Programming Language: **
+  - Python
+**Database:**
+  - PostgreSQL
+**Libraries & Tools:**
+  - SQLAlchemy
+  - Pandas
+  - Requests
+  - Python-dotenv
 
 # How to Run
 This project includes three python scripts and two sql scripts:
