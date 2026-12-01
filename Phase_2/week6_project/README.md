@@ -86,7 +86,7 @@ The ETL pipeline generates separate log files for monitoring and troubleshooting
 # Execution Flow
 1. Execute creation_schema.sql to create the warehouse schema, including raw tables, dimension tables, fact tables, and indexes.
    
-2.Run main_run.py for the initial ETL load. This extracts cryptocurrency data from the API, transforms the data, and populates the data warehouse.
+2. Run main_run.py for the initial ETL load. This extracts cryptocurrency data from the API, transforms the data, and populates the data warehouse.
 
 3. Execute dim_fact_insert.sql to populate and maintain the dimension and fact tables from the raw data.
 
